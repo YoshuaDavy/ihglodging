@@ -1,11 +1,715 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const roomServices = [
+	{
+		title: 'Suites',
+		description:
+			'Roomier accommodations for guests who need space to settle in, work, rest, and prepare for the next day. Suites are a strong fit for longer stays, visiting professionals, couples, and guests who prefer a more residential layout.',
+		details: ['Expanded living space', 'Work-friendly setup', 'Flexible stays'],
+	},
+	{
+		title: 'Standard rooms',
+		description:
+			'Comfortable, practical rooms for overnight visits, weekend stays, short business trips, and family travel. Each stay is built around clean presentation, clear arrival information, and straightforward hospitality.',
+		details: ['Simple comfort', 'Private room experience', 'Short-stay ready'],
+	},
+	{
+		title: 'Group room coordination',
+		description:
+			'For teams, crews, visiting relatives, and event guests, IHG Lodging can help coordinate room needs, arrival timing, and guest planning so one point of contact can keep the stay organized.',
+		details: ['Group planning', 'Arrival coordination', 'Local support'],
+	},
+];
+
+const hospitalityServices = [
+	{
+		title: 'Guest service center',
+		copy:
+			'Our small-service-center model keeps the experience personal. Guests receive practical guidance for arrivals, room needs, local directions, and the details that make a stay easier.',
+	},
+	{
+		title: 'Catering support',
+		copy:
+			'For planned groups and events, we can support catering needs such as breakfast service, coffee and beverage stations, boxed meals, buffet-style meals, and refreshments for meetings or private gatherings.',
+	},
+	{
+		title: 'Conference planning',
+		copy:
+			'IHG Lodging supports small conferences, trainings, business briefings, and family or community meetings with room planning, hospitality coordination, and food-service support.',
+	},
+	{
+		title: 'Local lodging base',
+		copy:
+			'Located in Vernon, Connecticut, the property is positioned for visitors staying near Vernon, Manchester, Tolland, and the greater Hartford area.',
+	},
+];
+
+const eventSteps = [
+	'Choose the room style or group block that fits your guests.',
+	'Add catering, coffee, refreshments, or meal service for planned gatherings.',
+	'Coordinate meeting or conference timing with lodging needs in one conversation.',
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="IHG Lodging | Rooms, Suites, Catering & Conferences in Vernon"
+	description="IHG Lodging is a small lodging service center at Vernon offering suites, standard rooms, catering support, and conference services."
+>
+	<header class="site-header" aria-label="Primary navigation">
+		<a class="brand" href="#top" aria-label="IHG Lodging home">
+			<span class="brand-mark">IHG</span>
+			<span>Lodging</span>
+		</a>
+		<nav class="nav-links">
+			<a href="#rooms">Rooms</a>
+			<a href="#catering">Catering</a>
+			<a href="#conference">Conference</a>
+		</nav>
+	</header>
+
+	<main id="top">
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero-content">
+				<p class="section-kicker">Vernon, Connecticut lodging service center</p>
+				<h1 id="hero-title">IHG Lodging</h1>
+				<p class="hero-copy">
+					Comfortable rooms, spacious suites, catering support, and conference planning
+					from a small hospitality team at Vernon.
+				</p>
+				<div class="hero-actions" aria-label="Main actions">
+					<a class="button button-primary" href="#rooms">Explore Rooms</a>
+					<a
+						class="button button-secondary"
+						href="https://www.google.com/maps/search/?api=1&query=164%20Vernon%20Ave%2C%20Vernon%2C%20CT%2006066"
+						target="_blank"
+						rel="noreferrer">Get Directions</a
+					>
+				</div>
+			</div>
+		</section>
+
+		<section class="intro-section" aria-label="IHG Lodging overview">
+			<div class="intro-copy">
+				<p class="section-kicker">Stay well. Plan simply.</p>
+				<h2>A practical place to rest, gather, and host.</h2>
+				<p>
+					IHG Lodging serves travelers, families, business visitors, local crews, and
+					small event groups who want lodging that feels organized and approachable. Our
+					focus is simple: clean and welcoming rooms, flexible stay planning, useful
+					guest support, and food or meeting coordination when the visit involves more
+					than a room key.
+				</p>
+			</div>
+			<div class="intro-image">
+				<img
+					src="/images/ihg-lodging.png"
+					alt="IHG Lodging branded room image showing a comfortable hotel room"
+					loading="eager"
+				/>
+			</div>
+		</section>
+
+		<section class="service-band" id="rooms">
+			<div class="section-heading">
+				<p class="section-kicker">Rooms and suites</p>
+				<h2>Stay options for short visits, longer stays, and group travel.</h2>
+			</div>
+			<div class="room-grid">
+				{
+					roomServices.map((service) => (
+						<article class="service-card">
+							<h3>{service.title}</h3>
+							<p>{service.description}</p>
+							<ul>
+								{service.details.map((detail) => (
+									<li>{detail}</li>
+								))}
+							</ul>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="hospitality-section" aria-labelledby="service-title">
+			<div class="section-heading">
+				<p class="section-kicker">Full-service hospitality</p>
+				<h2 id="service-title">More than a place to sleep.</h2>
+			</div>
+			<div class="hospitality-grid">
+				{
+					hospitalityServices.map((service) => (
+						<article>
+							<h3>{service.title}</h3>
+							<p>{service.copy}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="event-section" id="catering" aria-labelledby="catering-title">
+			<div class="event-content">
+				<p class="section-kicker">Catering and meals</p>
+				<h2 id="catering-title">Food service for guests, teams, and private gatherings.</h2>
+				<p>
+					When a stay includes a schedule, IHG Lodging can help plan food around it.
+					Catering support can be arranged for morning arrivals, working lunches,
+					refreshment breaks, family gatherings, or small group meals. The goal is to
+					keep guests on site, comfortable, and ready for the next part of the day.
+				</p>
+				<div class="feature-list">
+					<span>Breakfast and coffee service</span>
+					<span>Boxed meals or buffet setup</span>
+					<span>Meeting refreshments</span>
+					<span>Guest meal coordination</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="conference-section" id="conference" aria-labelledby="conference-title">
+			<div class="conference-media" aria-hidden="true"></div>
+			<div class="conference-copy">
+				<p class="section-kicker">Meetings and conferences</p>
+				<h2 id="conference-title">A straightforward setting for small events.</h2>
+				<p>
+					Host business meetings, trainings, planning sessions, family events, or local
+					community gatherings with lodging and hospitality support close by. We can help
+					connect room needs, catering timing, guest arrivals, and conference details so
+					the event feels coordinated from start to finish.
+				</p>
+				<ol>
+					{eventSteps.map((step) => <li>{step}</li>)}
+				</ol>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="site-footer">
+		<p>IHG Lodging</p>
+		<!-- <p>164 Vernon Ave, Vernon, CT 06066</p> -->
+	</footer>
 </Layout>
+
+<style>
+	:global(:root) {
+		--ink: #15191d;
+		--soft-ink: #48515a;
+		--paper: #fbf8f1;
+		--paper-strong: #fffdf8;
+		--evergreen: #1f6f64;
+		--clay: #a75d38;
+		--gold: #c8963e;
+		--line: rgba(21, 25, 29, 0.14);
+	}
+
+	:global(a) {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:global(img) {
+		display: block;
+		max-width: 100%;
+	}
+
+	.site-header {
+		align-items: center;
+		color: #fffdf8;
+		display: flex;
+		justify-content: space-between;
+		left: 0;
+		padding: 24px 6vw;
+		position: absolute;
+		right: 0;
+		top: 0;
+		z-index: 5;
+	}
+
+	.brand {
+		align-items: baseline;
+		display: inline-flex;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 1.25rem;
+		font-weight: 600;
+		gap: 8px;
+	}
+
+	.brand-mark {
+		color: #f0c46d;
+		font-size: 1.75rem;
+	}
+
+	.nav-links {
+		align-items: center;
+		display: flex;
+		font-size: 0.95rem;
+		gap: 24px;
+	}
+
+	.nav-links a {
+		border-bottom: 1px solid transparent;
+		padding: 6px 0;
+	}
+
+	.nav-links a:hover,
+	.nav-links a:focus-visible {
+		border-color: #f0c46d;
+	}
+
+	.hero {
+		align-items: center;
+		background:
+			linear-gradient(90deg, rgba(12, 19, 26, 0.78), rgba(12, 19, 26, 0.28)),
+			url("/images/ihg-lodging-building2.png") center / cover no-repeat;
+		color: #fffdf8;
+		display: flex;
+		min-height: 82svh;
+		padding: 132px 6vw 84px;
+	}
+
+	.hero-content {
+		max-width: 760px;
+	}
+
+	.section-kicker {
+		color: var(--clay);
+		font-size: 0.9rem;
+		font-weight: 800;
+		margin: 0 0 14px;
+		text-transform: uppercase;
+	}
+
+	.hero .section-kicker {
+		color: #f0c46d;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		letter-spacing: 0;
+	}
+
+	h1,
+	h2,
+	h3 {
+		margin: 0;
+	}
+
+	h1 {
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 5rem;
+		font-weight: 600;
+		line-height: 0.95;
+	}
+
+	h2 {
+		color: var(--ink);
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 3rem;
+		font-weight: 600;
+		line-height: 1.05;
+	}
+
+	h3 {
+		color: var(--ink);
+		font-size: 1.2rem;
+		line-height: 1.25;
+	}
+
+	p {
+		line-height: 1.75;
+	}
+
+	.hero-copy {
+		font-size: 1.24rem;
+		line-height: 1.7;
+		margin: 26px 0 0;
+		max-width: 670px;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 36px;
+	}
+
+	.button {
+		align-items: center;
+		border-radius: 6px;
+		display: inline-flex;
+		font-weight: 800;
+		justify-content: center;
+		min-height: 48px;
+		padding: 0 20px;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease;
+	}
+
+	.button-primary {
+		background: var(--evergreen);
+		color: #fffdf8;
+	}
+
+	.button-primary:hover,
+	.button-primary:focus-visible {
+		background: #18584f;
+	}
+
+	.button-secondary {
+		border: 1px solid rgba(255, 253, 248, 0.72);
+		color: #fffdf8;
+	}
+
+	.button-secondary:hover,
+	.button-secondary:focus-visible {
+		background: #fffdf8;
+		color: var(--ink);
+	}
+
+	.intro-section,
+	.service-band,
+	.hospitality-section,
+	.event-section,
+	.conference-section {
+		padding: 86px 6vw;
+	}
+
+	.intro-section {
+		align-items: center;
+		background: var(--paper);
+		display: grid;
+		gap: 46px;
+		grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+	}
+
+	.intro-copy p:last-child,
+	.event-content p,
+	.conference-copy p {
+		color: var(--soft-ink);
+		font-size: 1.05rem;
+		margin: 24px 0 0;
+	}
+
+	.intro-image {
+		border-radius: 8px;
+		overflow: hidden;
+	}
+
+	.intro-image img {
+		aspect-ratio: 2.7 / 1;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	.service-band {
+		background: #fffdf8;
+	}
+
+	.section-heading {
+		max-width: 780px;
+	}
+
+	.room-grid {
+		display: grid;
+		gap: 18px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin-top: 42px;
+	}
+
+	.service-card {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		display: flex;
+		flex-direction: column;
+		min-height: 360px;
+		padding: 26px;
+	}
+
+	.service-card p {
+		color: var(--soft-ink);
+		margin: 18px 0 0;
+	}
+
+	.service-card ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		list-style: none;
+		margin: auto 0 0;
+		padding: 28px 0 0;
+	}
+
+	.service-card li,
+	.feature-list span {
+		background: rgba(31, 111, 100, 0.1);
+		border: 1px solid rgba(31, 111, 100, 0.2);
+		border-radius: 999px;
+		color: #18584f;
+		font-size: 0.88rem;
+		font-weight: 800;
+		padding: 8px 12px;
+	}
+
+	.hospitality-section {
+		background: #ecf4f1;
+	}
+
+	.hospitality-grid {
+		display: grid;
+		gap: 1px;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin-top: 42px;
+	}
+
+	.hospitality-grid article {
+		background: #fffdf8;
+		min-height: 280px;
+		padding: 28px;
+	}
+
+	.hospitality-grid article:first-child {
+		border-radius: 8px 0 0 8px;
+	}
+
+	.hospitality-grid article:last-child {
+		border-radius: 0 8px 8px 0;
+	}
+
+	.hospitality-grid p {
+		color: var(--soft-ink);
+		margin: 16px 0 0;
+	}
+
+	.event-section {
+		background:
+			linear-gradient(90deg, rgba(255, 253, 248, 0.95), rgba(255, 253, 248, 0.76)),
+			url("/images/ihg-lodging.png") center / cover no-repeat;
+	}
+
+	.event-content {
+		max-width: 720px;
+	}
+
+	.feature-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 28px;
+	}
+
+	.conference-section {
+		align-items: stretch;
+		background: var(--ink);
+		color: #fffdf8;
+		display: grid;
+		gap: 0;
+		grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1fr);
+		padding-bottom: 0;
+		padding-top: 0;
+	}
+
+	.conference-media {
+		background: url("/images/ihg-lodging-building2.png") center / cover no-repeat;
+		min-height: 520px;
+	}
+
+	.conference-copy {
+		padding: 86px 6vw;
+	}
+
+	.conference-copy h2,
+	.conference-copy h3 {
+		color: #fffdf8;
+	}
+
+	.conference-copy .section-kicker {
+		color: #f0c46d;
+	}
+
+	.conference-copy p {
+		color: rgba(255, 253, 248, 0.78);
+	}
+
+	.conference-copy ol {
+		counter-reset: event;
+		display: grid;
+		gap: 14px;
+		list-style: none;
+		margin: 30px 0 0;
+		padding: 0;
+	}
+
+	.conference-copy li {
+		align-items: center;
+		border: 1px solid rgba(255, 253, 248, 0.22);
+		border-radius: 8px;
+		display: grid;
+		gap: 14px;
+		grid-template-columns: 42px 1fr;
+		line-height: 1.55;
+		padding: 16px;
+	}
+
+	.conference-copy li::before {
+		align-items: center;
+		background: var(--gold);
+		border-radius: 999px;
+		color: var(--ink);
+		content: counter(event);
+		counter-increment: event;
+		display: inline-flex;
+		font-weight: 800;
+		height: 34px;
+		justify-content: center;
+		width: 34px;
+	}
+
+	.site-footer {
+		align-items: center;
+		background: #101418;
+		color: rgba(255, 253, 248, 0.78);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 28px;
+		justify-content: space-between;
+		padding: 26px 6vw;
+	}
+
+	.site-footer p {
+		margin: 0;
+	}
+
+	@media (max-width: 980px) {
+		.site-header {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.nav-links {
+			flex-wrap: wrap;
+			gap: 14px 20px;
+		}
+
+		.hero {
+			min-height: 80svh;
+		}
+
+		h1 {
+			font-size: 4rem;
+		}
+
+		h2 {
+			font-size: 2.45rem;
+		}
+
+		.intro-section,
+		.conference-section {
+			grid-template-columns: 1fr;
+		}
+
+		.intro-section {
+			display: block;
+		}
+
+		.intro-image {
+			margin-top: 34px;
+		}
+
+		.room-grid,
+		.hospitality-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.hospitality-grid article,
+		.hospitality-grid article:first-child,
+		.hospitality-grid article:last-child {
+			border-radius: 8px;
+		}
+
+		.conference-media {
+			min-height: 360px;
+		}
+
+	}
+
+	@media (max-width: 680px) {
+		.site-header {
+			padding: 18px 22px;
+		}
+
+		.nav-links {
+			font-size: 0.9rem;
+		}
+
+		.hero {
+			background-position: 58% center;
+			min-height: 82svh;
+			padding: 176px 22px 58px;
+		}
+
+		h1 {
+			font-size: 3rem;
+		}
+
+		h2 {
+			font-size: 2rem;
+		}
+
+		.hero-copy {
+			font-size: 1.08rem;
+		}
+
+		.hero-actions {
+			width: 100%;
+		}
+
+		.button {
+			width: 100%;
+		}
+
+		.intro-section,
+		.service-band,
+		.hospitality-section,
+		.event-section,
+		.conference-copy {
+			padding: 64px 22px;
+		}
+
+		.room-grid,
+		.hospitality-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.service-card,
+		.hospitality-grid article {
+			min-height: auto;
+		}
+
+		.event-section {
+			background:
+				linear-gradient(rgba(255, 253, 248, 0.93), rgba(255, 253, 248, 0.9)),
+				url("/images/ihg-lodging.png") center / cover no-repeat;
+		}
+
+		.conference-copy li {
+			grid-template-columns: 36px 1fr;
+			padding: 14px;
+		}
+
+		.site-footer {
+			align-items: flex-start;
+			flex-direction: column;
+			padding: 24px 22px;
+		}
+	}
+</style>
